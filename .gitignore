@@ -1,51 +1,61 @@
-# ============================================================================
-#  ⚠ CE DÉPÔT EST PUBLIC. Rien de ce qui est commité ne peut être « repris » :
-#  un fichier effacé plus tard reste visible dans l'historique des commits.
-#  Dans le doute, ne pas commiter — et si un secret part malgré tout, le
-#  considérer comme compromis et le CHANGER, pas seulement le supprimer.
-# ============================================================================
+# .gitignore == Exclusions Git pour le dépôt public Jumão BDE ==
+#
+# Rôle    : empêche le commit de secrets, données personnelles, exports et fichiers locaux.
+# Entrée  : chemins relatifs à la racine du dépôt.
+# Sortie  : liste blanche explicite pour .env.example, sql/schema.sql, sql/seed.sql et .gitkeep.
+# Note    : dépôt public ; l'historique Git ne se réécrit pas proprement après publication.
 
-# Identifiants réels de connexion à la base.
-.env
-.env.local
-.env.production
+# --- Variables d'environnement ---
+.env*                                # bloque .env et variantes (.env.local, .env.prod...)
+!.env.example                        # conserve le modèle sans secrets
 
-# Variantes de sauvegarde (.env.bak, .env~, config.php.old…) : c'est par là
-# qu'un secret s'échappe le plus souvent, en éditant un fichier à la hâte.
-*.bak
-*.old
-*~
+# --- Sauvegardes d'éditeur et temporaires ---
+*.bak                                # sauvegardes manuelles
+*.old                                # anciennes versions renommées
+*.orig                               # résidus de résolution de conflits Git
+*.tmp                                # fichiers temporaires applicatifs ou éditeur
+*.swp                                # fichiers d'échange Vim
+*.swo                                # fichiers d'échange Vim
+*~                                   # sauvegardes automatiques éditeurs Unix/nano
+~$*                                  # fichiers temporaires Office ouverts
+*.log                                # journaux d'exécution locaux
 
-# Exports de base contenant de VRAIES données : noms, montants, emails des
-# membres. Seuls schema.sql et seed.sql (données fictives) sont versionnés.
-*.sql.gz
-*.sql.zip
-dump*.sql
-backup*.sql
-export*.sql
+# --- Bases et exports SQL ---
+*.sql                                # bloque tout dump SQL par défaut
+!/sql/schema.sql                     # conserve le schéma versionné
+!/sql/seed.sql                       # conserve le jeu de données fictives de dev
+*.sql.gz                             # dumps MySQL compressés en gzip
+*.sql.zip                            # dumps compressés en zip
+*.sql.bz2                            # dumps compressés en bzip2
+*.sql.xz                             # dumps compressés en xz
+*.sqlite                             # base locale SQLite éventuelle
+*.sqlite3                            # base locale SQLite 3 éventuelle
+*.db                                 # base locale générique éventuelle
 
-# Fichier source du MCD (JMerise) : seule l'image MCD_BDE.png est versionnée.
-Ressources/MCD_BDE.mcd
+# --- Archives ---
+*.zip                                # risque d'embarquer .env ou des justificatifs
+*.tar.gz                             # archive tar compressée avant transfert
 
-# Clés et certificats, si le déploiement en demande un jour.
-*.key
-*.pem
-*.p12
-# Justificatifs envoyés par les utilisateurs : données personnelles et
-# financières, volumineuses, qui n'ont rien à faire dans l'historique Git.
-# Le dossier est HORS de public/ : Apache ne peut pas le servir, les
-# fichiers ne sont accessibles que via ?page=justificatif, qui vérifie
-# les droits. Le .gitkeep garde le dossier présent après un clone.
-/uploads/*
-!/uploads/.gitkeep
+# --- Clés, certificats et sources sensibles ---
+*.key                                # clés privées
+*.pem                                # certificats ou clés au format PEM
+*.p12                                # trousseau PKCS#12 (certificat + clé)
+*.pfx                                # équivalent Windows/IIS de PKCS#12
+Ressources/MCD_BDE.mcd               # source JMerise contenant un chemin local
 
-# Ancien emplacement, conservé au cas où des fichiers y traînent encore.
-/public/uploads/*
-!/public/uploads/.gitkeep
-Notes_Perso.txt
-Plan_Projet_Jumao.xlsx
-Plan_Projet_Jumao_v1.xlsx
-~$*
-/.vscode/settings.json
-# Sessions ouvertes par les scripts de vérification : fichiers de travail.
-/tests/.cookies/
+# --- Justificatifs utilisateurs ---
+/uploads/*                           # pièces jointes hors racine web (données perso)
+!/uploads/.gitkeep                   # garde le dossier présent après clonage
+
+# --- Documentation interne et IDE ---
+Ressources/Notes_Perso.txt           # journal et plan de travail local
+Ressources/Plan_Projet_Jumao.xlsx    # classeur de cadrage local
+Ressources/Audit_Securite.txt        # cartographie des failles (à ne pas publier)
+/.vscode/*                           # réglages et éventuels secrets SFTP locaux
+!/.vscode/extensions.json            # recommandations d'extensions partageables
+
+# --- Artefacts de tests et OS ---
+/tests/.cookies/                     # cookies de session générés par les tests
+Thumbs.db                            # cache miniatures Windows Explorer
+Desktop.ini                          # métadonnées de dossier Windows
+.DS_Store                            # métadonnées de dossier macOS
