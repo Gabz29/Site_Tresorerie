@@ -5,57 +5,112 @@
 # Sortie  : liste blanche explicite pour .env.example, sql/schema.sql, sql/seed.sql et .gitkeep.
 # Note    : dépôt public ; l'historique Git ne se réécrit pas proprement après publication.
 
+# ---------------------------------
 # --- Variables d'environnement ---
-.env*                                # bloque .env et variantes (.env.local, .env.prod...)
-!.env.example                        # conserve le modèle sans secrets
+# ---------------------------------
+# bloque .env et variantes (.env.local, .env.prod...)
+.env*
+# conserve le modèle sans secrets
+!.env.example
 
+# --------------------------------------------
 # --- Sauvegardes d'éditeur et temporaires ---
-*.bak                                # sauvegardes manuelles
-*.old                                # anciennes versions renommées
-*.orig                               # résidus de résolution de conflits Git
-*.tmp                                # fichiers temporaires applicatifs ou éditeur
-*.swp                                # fichiers d'échange Vim
-*.swo                                # fichiers d'échange Vim
-*~                                   # sauvegardes automatiques éditeurs Unix/nano
-~$*                                  # fichiers temporaires Office ouverts
-*.log                                # journaux d'exécution locaux
+# --------------------------------------------
+# sauvegardes manuelles
+*.bak                                
+# anciennes versions renommées
+*.old                                
+# résidus de résolution de conflits Git
+*.orig                               
+# fichiers temporaires applicatifs ou éditeur
+*.tmp                                
+# fichiers d'échange Vim
+*.swp                                
+# fichiers d'échange Vim
+*.swo                                
+# sauvegardes automatiques éditeurs Unix/nano
+*~                                   
+# fichiers temporaires Office ouverts
+~$*                                  
+# journaux d'exécution locaux
+*.log                                
 
+# ----------------------------
 # --- Bases et exports SQL ---
-*.sql                                # bloque tout dump SQL par défaut
-!/sql/schema.sql                     # conserve le schéma versionné
-!/sql/seed.sql                       # conserve le jeu de données fictives de dev
-*.sql.gz                             # dumps MySQL compressés en gzip
-*.sql.zip                            # dumps compressés en zip
-*.sql.bz2                            # dumps compressés en bzip2
-*.sql.xz                             # dumps compressés en xz
-*.sqlite                             # base locale SQLite éventuelle
-*.sqlite3                            # base locale SQLite 3 éventuelle
-*.db                                 # base locale générique éventuelle
+# ----------------------------
+# bloque tout dump SQL par défaut
+*.sql                                
+# conserve le schéma versionné
+!/sql/schema.sql                     
+# conserve le jeu de données fictives de dev
+!/sql/seed.sql                       
+# dumps MySQL compressés en gzip
+*.sql.gz                             
+# dumps compressés en zip
+*.sql.zip                            
+# dumps compressés en bzip2
+*.sql.bz2                            
+# dumps compressés en xz
+*.sql.xz                             
+# base locale SQLite éventuelle
+*.sqlite                             
+# base locale SQLite 3 éventuelle
+*.sqlite3                            
+# base locale générique éventuelle
+*.db                                 
 
+# ----------------
 # --- Archives ---
-*.zip                                # risque d'embarquer .env ou des justificatifs
-*.tar.gz                             # archive tar compressée avant transfert
+# ----------------
+# risque d'embarquer .env ou des justificatifs
+*.zip
+# archive tar compressée avant transfert
+*.tar.gz
 
+# ----------------------------------------------
 # --- Clés, certificats et sources sensibles ---
-*.key                                # clés privées
-*.pem                                # certificats ou clés au format PEM
-*.p12                                # trousseau PKCS#12 (certificat + clé)
-*.pfx                                # équivalent Windows/IIS de PKCS#12
-Ressources/MCD_BDE.mcd               # source JMerise contenant un chemin local
+# ----------------------------------------------
+# clés privées
+*.key
+# certificats ou clés au format PEM
+*.pem
+# trousseau PKCS#12 (certificat + clé)
+*.p12
+# équivalent Windows/IIS de PKCS#12
+*.pfx
+# source JMerise contenant un chemin local
+Ressources/MCD_BDE.mcd
 
+# ----------------------------------
 # --- Justificatifs utilisateurs ---
-/uploads/*                           # pièces jointes hors racine web (données perso)
-!/uploads/.gitkeep                   # garde le dossier présent après clonage
+# ----------------------------------
+# pièces jointes hors racine web (données perso)
+/uploads/*
+# garde le dossier présent après clonage
+!/uploads/.gitkeep
 
+# ------------------------------------
 # --- Documentation interne et IDE ---
-Ressources/Notes_Perso.txt           # journal et plan de travail local
-Ressources/Plan_Projet_Jumao.xlsx    # classeur de cadrage local
-Ressources/Audit_Securite.txt        # cartographie des failles (à ne pas publier)
-/.vscode/*                           # réglages et éventuels secrets SFTP locaux
-!/.vscode/extensions.json            # recommandations d'extensions partageables
+# ------------------------------------
+# journal et plan de travail local
+Ressources/Notes_Perso.txt
+# classeur de cadrage local
+Ressources/Plan_Projet_Jumao.xlsx
+# cartographie des failles (à ne pas publier)
+Ressources/Audit_Securite.txt
+# réglages et éventuels secrets SFTP locaux
+/.vscode/*
+# recommandations d'extensions partageables
+!/.vscode/extensions.json
 
+# --------------------------------
 # --- Artefacts de tests et OS ---
-/tests/.cookies/                     # cookies de session générés par les tests
-Thumbs.db                            # cache miniatures Windows Explorer
-Desktop.ini                          # métadonnées de dossier Windows
-.DS_Store                            # métadonnées de dossier macOS
+# --------------------------------
+# cookies de session générés par les tests
+/tests/.cookies/
+# cache miniatures Windows Explorer
+Thumbs.db
+# métadonnées de dossier Windows
+Desktop.ini
+# métadonnées de dossier macOS
+.DS_Store
