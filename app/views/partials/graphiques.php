@@ -190,8 +190,14 @@ function g_fond(array $echelle, array $libelles): string
         $pas = g_largeur_utile() / $nb;
 
         foreach (array_values($libelles) as $i => $libelle) {
+            /*
+             * Classe distincte de l'axe vertical : sur téléphone, les deux
+             * n'ont pas le même problème. Les montants de gauche tiennent
+             * toujours ; ce sont les douze libellés de mois qui se
+             * marchent dessus, et il faut pouvoir les traiter seuls.
+             */
             $svg .= sprintf(
-                '<text class="g-axe" x="%.1f" y="%.1f" text-anchor="middle">%s</text>',
+                '<text class="g-axe g-mois" x="%.1f" y="%.1f" text-anchor="middle">%s</text>',
                 G_GAUCHE + $pas * ($i + 0.5),
                 G_HAUTEUR - G_BAS + 18,
                 htmlspecialchars($libelle)

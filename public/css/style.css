@@ -1449,6 +1449,45 @@ body.page-login {
 
 /* ------------------------------------------------------------- Mobile --- */
 
+@media (max-width: 700px) {
+  /*
+   * ----------------------------------------------------------------
+   * GRAPHIQUES SUR PETIT ÉCRAN
+   * ----------------------------------------------------------------
+   * Un SVG à viewBox se REDIMENSIONNE : tout rétrécit, le texte
+   * compris. Sur un téléphone de 360 px, le repère de 840 unités est
+   * réduit de 60 % et des libellés de 11 px tombent à 4 px. Le
+   * graphique reste joli et devient indéchiffrable.
+   *
+   * Deux corrections, et il faut les DEUX :
+   *  - une largeur minimale, pour que le dessin cesse de rétrécir et
+   *    que le bloc défile latéralement à la place ;
+   *  - des textes agrandis DANS le repère, puisqu'ils seront ensuite
+   *    réduits par la mise à l'échelle.
+   *
+   * Élargir sans agrandir le texte obligerait à défiler beaucoup plus
+   * loin pour la même lisibilité.
+   */
+  .graphique {
+    min-width: 600px;
+  }
+
+  /* Le bloc qui contient un graphique devient défilable. :has() vise
+     le parent, ce qu'aucun sélecteur ne savait faire avant lui. */
+  .bloc:has(> .graphique) {
+    overflow-x: auto;
+  }
+
+  .g-axe    { font-size: 14px; }
+  .g-libelle { font-size: 15px; }
+  .g-valeur { font-size: 14px; }
+
+  /* Les mois restent un cran en dessous : ils sont DOUZE à se partager
+     la largeur, là où l'axe vertical n'affiche que cinq montants. Au
+     même corps que lui, ils finiraient par se toucher. */
+  .g-mois { font-size: 13px; }
+}
+
 @media (max-width: 640px) {
   body {
     flex-direction: column;
@@ -1456,6 +1495,7 @@ body.page-login {
 
   .sidebar {
     width: 100%;
+    padding: .75rem 1rem;
     border-right: none;
     border-bottom: 1px solid var(--trait);
 
@@ -1470,12 +1510,75 @@ body.page-login {
     overflow-y: visible;
   }
 
+  .sidebar h2 {
+    margin-bottom: .6rem;
+  }
+
+  /*
+   * ----------------------------------------------------------------
+   * LE MENU PASSE EN RANGÉE QUI DÉFILE
+   * ----------------------------------------------------------------
+   * Empilées, les huit entrées occupaient un demi-écran : il fallait
+   * faire défiler tout le menu avant d'apercevoir la première ligne de
+   * la page. Sur une seule rangée horizontale, le contenu commence
+   * immédiatement sous la barre.
+   *
+   * L'entrée partiellement visible au bord droit est ce qui signale
+   * qu'il y en a d'autres : sans ce débord, on croirait le menu
+   * complet.
+   */
+  .sidebar nav {
+    display: flex;
+    gap: .25rem;
+    overflow-x: auto;
+    padding-bottom: .25rem;
+    /* Le défilement s'arrête sur une entrée entière, jamais coupée. */
+    scroll-snap-type: x proximity;
+  }
+
+  .sidebar nav > a {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+  }
+
+  /* Les séparateurs et intertitres n'ont plus de sens à l'horizontale :
+     ils couperaient la rangée en morceaux illisibles. */
+  .sidebar hr,
+  .sidebar .section-titre {
+    display: none;
+  }
+
+  /* L'entrée courante se repère à son fond : le filet à gauche
+     passerait inaperçu dans une rangée horizontale. */
+  .sidebar nav > a.actif {
+    box-shadow: none;
+  }
+
+  /* Exercice consulté et bloc utilisateur côte à côte plutôt
+     qu'empilés, pour gagner encore une hauteur d'écran. */
+  .exercice-choix {
+    margin: .6rem 0 0;
+    padding: .6rem 0 0;
+    border-bottom: none;
+  }
+
+  .utilisateur {
+    margin-top: .6rem;
+    padding-top: .6rem;
+  }
+
   .contenu {
     padding: 1.25rem 1rem 3rem;
   }
 
   .bloc {
     padding: 1rem 1.15rem 1.25rem;
+  }
+
+  /* Un tableau large se lit en défilant : on évite qu'il impose en plus
+     une largeur à toute la page. */
+  .tableau-conteneur {
+    max-width: 100%;
   }
 }
 
